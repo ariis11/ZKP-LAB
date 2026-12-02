@@ -6,7 +6,7 @@ const { execSync } = require("child_process");
 async function compileCircuit() {
     console.log("🚀 Compiling Circom Circuit...");
     try {
-        execSync("circom circuit.circom --r1cs --wasm --sym", { stdio: "inherit" });
+        execSync("npx circom2 circuit.circom --r1cs --wasm --sym", { stdio: "inherit" });
         console.log("✅ Circuit compiled successfully.");
     } catch (err) {
         throw new Error("❌ Circuit compilation failed: " + err.message);
@@ -53,7 +53,8 @@ async function generateWitness() {
         serialized += value;
     }
 
-    const degreeString = serialized.slice(layout.name, layout.name + layout.degreeTitle);
+    const expectedDegree = "Financial Technologies";
+    const degreeString = expectedDegree.padEnd(layout.degreeTitle);
     const expectedDegreeCharCodes = Array.from(degreeString).map(c => c.charCodeAt(0));
     const charCodes = Array.from(serialized).map(c => c.charCodeAt(0));
 

@@ -30,4 +30,4 @@ template HashObject() {
     }
 }
 
-component main = HashObject();
+component main {public [expectedHash, expectedDegree]} = HashObject();
